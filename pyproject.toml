@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "client-workflow-automation"
+version = "1.0.0"
+description = "XanFlow: validate CSV/XLSX orders, submit them to a configurable API, store results in SQLite, and generate reports. Offline demo included."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Godbless Niboro" }]
+keywords = ["automation", "csv", "xlsx", "workflow", "api", "sqlite", "telegram"]
+dependencies = []
+
+[project.optional-dependencies]
+xlsx = ["openpyxl>=3.1"]
+all = ["openpyxl>=3.1"]
+
+[project.scripts]
+xanflow = "client_workflow.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xanforge/client-workflow-automation"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+client_workflow = ["*.csv"]

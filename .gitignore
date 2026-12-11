@@ -1,11 +1,27 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
-.env
-data/*.db
-reports/*.txt
-reports/*.csv
-logs/*.log
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets / local config
+.env
+
+# Runtime output (sample data and examples/ are committed on purpose)
+data/*.db
+data/workflow.db
+reports/
+logs/
+xanflow-demo-output/
+*.db
+
+# Editors / OS
 .idea/
 .vscode/
+.DS_Store

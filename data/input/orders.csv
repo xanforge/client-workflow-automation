@@ -1,5 +1,8 @@
 customer,email,product,amount
-John Doe,john@example.com,Laptop,850
-Jane Doe,jane@example.com,Phone,500
-Mike Smith,mike@example.com,Monitor,300
-Sarah Jones,sarah@example.com,Keyboard,75
+Adaeze Example,adaeze@example.com,Sample Laptop Stand,45000
+Tunde Example,tunde@example.com,Sample Wireless Mouse,12500.50
+Maria Example,maria@example.com,Sample Notebook Pack,3200
+Chen Example,chen@example.com,Sample Desk Lamp,18999
+Fatima Example,fatima@example.com,Sample Backpack,27500
+Broken Row,not-an-email,Sample Mug,1500
+Negative Example,negative@example.com,Sample Cable,-500

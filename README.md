@@ -224,7 +224,7 @@ No network, API key, or Telegram account is needed.
 
 Need spreadsheet-to-API automation adapted to your columns, your API/CRM,
 your validation rules, and your notification channel? That's exactly the
-kind of build XanForge (Godbless Niboro) does:
+kind of build XanForge (Blxkhearted Xvn) does:
 
 - **Pilot build: $150–$250** — one spreadsheet format wired to one API/report
   flow, demo-first so you can verify it offline before it touches live data.
@@ -244,6 +244,6 @@ scope, and price.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Godbless Niboro.
+MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Blxkhearted Xvn.
 
 Built by **XanForge**.

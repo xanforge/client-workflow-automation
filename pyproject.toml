@@ -9,7 +9,7 @@ description = "XanFlow: validate CSV/XLSX orders, submit them to a configurable 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Godbless Niboro" }]
+authors = [{ name = "Blxkhearted Xvn" }]
 keywords = ["automation", "csv", "xlsx", "workflow", "api", "sqlite", "telegram"]
 dependencies = []
 

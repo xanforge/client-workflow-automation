@@ -6,6 +6,7 @@ import re
 from dataclasses import dataclass, field
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_CURRENCY_PATTERN = re.compile(r"^(?:₦|NGN)\s*|\s*(?:₦|NGN)$", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -21,8 +22,41 @@ def _text(record: dict, key: str) -> str:
 
 
 def parse_amount(raw) -> float:
-    """Parse an amount, tolerating thousands separators like 1,250.50."""
-    return float(str(raw).strip().replace(",", ""))
+    """Parse an amount as people actually type it in order sheets.
+
+    Accepts plain numbers plus the formats Nigerian small businesses
+    commonly paste from WhatsApp orders and spreadsheets::
+
+        1250.50   1,250.50   ₦1,250.50   NGN 1 250.50   1250 NGN
+
+    Accounting-style parentheses mean a negative amount, so
+    ``(1,250)`` parses to ``-1250.0`` and validation can then reject
+    it with a clear "greater than zero" error instead of "numeric".
+    Anything else raises ``ValueError``, like ``float()`` does.
+    """
+    if isinstance(raw, bool):
+        raise ValueError(f"Amount must be numeric, got {raw!r}")
+    if isinstance(raw, (int, float)):
+        return float(raw)
+    text = str(raw).strip()
+    if not text:
+        raise ValueError("Amount is empty")
+    negative = text.startswith("(") and text.endswith(")")
+    if negative:
+        text = text[1:-1].strip()
+    text = _CURRENCY_PATTERN.sub("", text).strip()
+    # Thousands separators: commas, and spaces (incl. non-breaking).
+    text = text.replace(",", "").replace("\u00a0", "").replace(" ", "")
+    if not text:
+        raise ValueError(f"Amount must be numeric, got {raw!r}")
+    value = float(text)
+    return -value if negative else value
+
+
+def format_naira(value: float) -> str:
+    """Format an amount for a customer-facing report: ``₦1,250.50``."""
+    sign = "-" if value < 0 else ""
+    return f"{sign}₦{abs(value):,.2f}"
 
 
 def validate_record(record: dict) -> ValidationResult:

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from .validator import parse_amount
+from .validator import parse_amount, round_amount
 
 
 @dataclass(frozen=True)
@@ -25,7 +25,8 @@ def process_record(record: dict, *, record_id: str | None = None,
         customer=str(record["customer"]).strip(),
         email=str(record["email"]).strip().lower(),
         product=str(record["product"]).strip(),
-        amount=round(parse_amount(record["amount"]), 2),
+        # Half-up to the kobo via Decimal, not float/banker's round().
+        amount=round_amount(parse_amount(record["amount"])),
         processed_at=processed_at or datetime.now(timezone.utc).isoformat(),
     )
 

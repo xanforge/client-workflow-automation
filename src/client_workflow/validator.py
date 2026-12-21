@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import re
 from dataclasses import dataclass, field
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _CURRENCY_PATTERN = re.compile(r"^(?:₦|NGN)\s*|\s*(?:₦|NGN)$", re.IGNORECASE)
@@ -53,6 +54,29 @@ def parse_amount(raw) -> float:
     return -value if negative else value
 
 
+def round_amount(value: float) -> float:
+    """Round money to the kobo, half-up, the way invoices expect.
+
+    Python's built-in ``round()`` is banker's rounding on binary
+    floats, so ``round(2.675, 2)`` gives ``2.67`` and
+    ``round(1250.125, 2)`` gives ``1250.12``. Going through
+    ``Decimal(str(value))`` recovers the decimal the user typed and
+    ``ROUND_HALF_UP`` makes a half-kobo always round up:
+    ``2.675 -> 2.68``, ``1250.125 -> 1250.13``, ``10.005 -> 10.01``.
+    """
+    decimal_value = Decimal(str(value))
+    with localcontext() as context:
+        # Quantising a very large amount needs more digits than the
+        # default context precision; size it to the value instead.
+        context.prec = max(
+            28,
+            len(decimal_value.as_tuple().digits)
+            + abs(decimal_value.as_tuple().exponent)
+            + 2,
+        )
+        return float(decimal_value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
 def format_naira(value: float) -> str:
     """Format an amount for a customer-facing report: ``₦1,250.50``."""
     sign = "-" if value < 0 else ""
@@ -80,6 +104,10 @@ def validate_record(record: dict) -> ValidationResult:
                 errors.append("Amount must be a finite number.")
             elif value <= 0:
                 errors.append("Amount must be greater than zero.")
+            elif round_amount(value) < 0.01:
+                # e.g. 0.004 passes "> 0" but rounds to ₦0.00, and a
+                # zero-amount order should never reach the API.
+                errors.append("Amount must be at least ₦0.01 (one kobo).")
         except ValueError:
             errors.append("Amount must be numeric.")
     return ValidationResult(record=record, valid=not errors, errors=errors)

@@ -55,7 +55,8 @@ class ProcessorTests(unittest.TestCase):
         self.assertEqual(record.customer, "Ada")
         self.assertEqual(record.email, "ada@example.com")
         self.assertEqual(record.record_id, "fixed-id")
-        self.assertIn(record.amount, (10.0, 10.01))  # banker's/float rounding
+        # Half-up to the kobo: 10.005 is deterministically 10.01.
+        self.assertEqual(record.amount, 10.01)
 
     def test_generates_unique_ids(self):
         records = process_records([GOOD, GOOD])

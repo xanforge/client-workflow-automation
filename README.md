@@ -224,7 +224,7 @@ No network, API key, or Telegram account is needed.
 
 Need spreadsheet-to-API automation adapted to your columns, your API/CRM,
 your validation rules, and your notification channel? That's exactly the
-kind of build XanForge (Blxkhearted Xvn) does:
+kind of build XanForge (Godbless Niboro) does:
 
 - **Pilot build: $150–$250** — one spreadsheet format wired to one API/report
   flow, demo-first so you can verify it offline before it touches live data.
@@ -236,7 +236,7 @@ Exact scope and price are confirmed before work starts; the ranges above
 are starting points, not a quote for every job.
 
 - Email: **xandamaestro@gmail.com**
-- Phone/WhatsApp: **+2347037950212**
+- Contact: via https://alien-season.vercel.app/links
 
 Send a sample spreadsheet (fictional or redacted data is fine) and describe
 where the rows need to end up, and you'll get an honest assessment of fit,
@@ -244,6 +244,6 @@ scope, and price.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Blxkhearted Xvn.
+MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Godbless Niboro.
 
 Built by **XanForge**.

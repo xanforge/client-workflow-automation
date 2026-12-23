@@ -235,7 +235,7 @@ kind of build XanForge (Blxkhearted Xvn) does:
 Exact scope and price are confirmed before work starts; the ranges above
 are starting points, not a quote for every job.
 
-- Email: **xandamaestro@gmail.com**
+- Business contact: https://xanforge.github.io/contact.html
 - Contact: via https://alien-season.vercel.app/links
 
 Send a sample spreadsheet (fictional or redacted data is fine) and describe
